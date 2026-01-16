@@ -1,11 +1,16 @@
 import { NextResponse } from 'next/server';
 
-// GET jira releases
+// GET FRESH TICKETS
 export async function GET() {
 
-  const encodedCredentials = ""
+  var uid = process.env.FRESH_API_KEY;
 
-  var url = "https://encoreglobalservicedesk-development.freshservice.com/api/v2/tickets/filter?";
+  var base_url = process.env.FRESH_BASE_URL || "";
+  var uri = process.env.FRESH_TICKETS_URI || "";
+
+  const encodedCredentials = Buffer.from(`VClBSMWkpibN8Zy0d9N:1234`).toString('base64');
+
+  var url = base_url + uri;
 
   var params = {
     query: "\"jira_issue:\'NAV-4124\'\"",
